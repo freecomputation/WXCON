@@ -9,9 +9,8 @@ jobs:
   test-and-build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.head_ref || github.ref_name }}
+      - name: Clone (SHA-256 repository)
+        run: git clone --depth 1 --branch "${{ github.head_ref || github.ref_name }}" "https://github.com/${{ github.repository }}.git" .
       - uses: actions/setup-node@v4
         with:
           node-version: 22
